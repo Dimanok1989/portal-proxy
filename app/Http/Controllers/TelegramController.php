@@ -12,7 +12,6 @@ class TelegramController extends Controller
         $method = str($request->method())->lower()->toString() ?: "get";
 
         $response = Http::baseUrl('https://api.telegram.org')
-            ->withOptions(['proxy' => 'http://ams.v.kolgaev.ru:33128'])
             ->$method("bot{$id}:{$token}/$path", $request->all());
 
         return response()->json(
@@ -31,9 +30,9 @@ class TelegramController extends Controller
 
         $response = Http::$method($url, $request->all());
 
-        return response()->json([
+        return response()->json(
             $response->json(),
             $response->status()
-        ]);
+        );
     }
 }
