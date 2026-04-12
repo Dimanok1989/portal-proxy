@@ -102,4 +102,23 @@ class TelegramController extends Controller
             $response->status()
         );
     }
+
+    /**
+     * Получает файл
+     */
+    public function file(Request $request, ?int $id = null, ?string $token = null, ?string $path = null)
+    {
+        $response = Http::withOptions(['timeout' => 300,'verify' => false])
+            ->get("https://api.telegram.org/file/bot{$id}:{$token}/$path");
+
+        if (!$response->ok()) {
+            abort($response->status());
+        }
+
+        $fileName = pathinfo($path, PATHINFO_BASENAME);
+
+        return response($response->getBody()->getContents(), 200)
+            ->header('Content-Type', $response->getHeaderLine('Content-Type'))
+            ->header('Content-Disposition', 'inline; filename="' . $fileName . '"');
+    }
 }

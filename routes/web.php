@@ -13,6 +13,9 @@ Route::get('/', function () {
 Route::any('telegram/bot{id}:{token}/webhook', [TelegramController::class, 'webhook'])
     ->middleware(LogWebhookMiddleware::class);
 
+Route::any('telegram/file/bot{id}:{token}/{path}', [TelegramController::class, 'file'])
+    ->where('path', '.*');
+
 Route::any('telegram/bot{id}:{token}/{path?}', TelegramController::class)
     ->middleware(LogRequestMiddleware::class)
     ->where('path', '.*');
